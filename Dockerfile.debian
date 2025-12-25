@@ -303,6 +303,9 @@ RUN \
         && flatpak remote-add flathub https://flathub.org/repo/flathub.flatpakrepo \
         && dpkg-statoverride --update --add root root 0755 /usr/bin/bwrap \
     && \
+    echo "**** Install Blender (Flatpak) ****" \
+        && flatpak install -y flathub org.blender.Blender \
+    && \
     echo "**** Section cleanup ****" \
         && apt-get clean autoclean -y \
         && apt-get autoremove -y \
